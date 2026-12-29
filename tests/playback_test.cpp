@@ -1,5 +1,6 @@
 #include <cassert>
 #include "../src/Playback.h"
+#include "../src/Store.h"
 
 int main() {
     auto ok = [](const std::wstring& t) { return t != L"bad"; };
@@ -19,4 +20,7 @@ int main() {
     assert(!p.deadline);
     assert(p.take(9).empty() && p.take(0) == L"b");
     assert(p.advance(ok).empty());
+    um::Saved s = um::decode(um::encode({35, {L"a", L"b\"c"}}));
+    assert(s.volume == 35 && s.queue.size() == 1);
+    assert(um::decode(L"x\na\n").queue.empty());
 }

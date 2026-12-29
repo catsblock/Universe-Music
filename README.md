@@ -1,6 +1,6 @@
 # Universe Music
 
-Early core by CatsBlock Corporation: local MP3/WAV/WMA playback, queue and 15-second auto-advance.
+Early core by CatsBlock Corporation: local MP3/WAV/WMA playback, seek, volume, saved queue and 15-second auto-advance.
 
 ```
 cmake -B build
